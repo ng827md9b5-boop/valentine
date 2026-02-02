@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Valentine?</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #e7f5fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* White container */
+    .card {
+      background: #ffffff;
+      width: 90%;
+      max-width: 640px;
+      padding: 60px 40px 50px;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    /* Puppy GIF — no frame, no reaction */
+    .puppy {
+      width: 180px;
+      height: auto;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 50px;
+      color: #000;
+    }
+
+    .buttons {
+      position: relative;
+      height: 140px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 16px 42px;
+      font-size: 18px;
+      cursor: pointer;
+      position: absolute;
+      white-space: nowrap;
+    }
+
+    #yesBtn {
+      background: #ff2b6a;
+      color: white;
+      left: 50%;
+      transform: translateX(-120%);
+      box-shadow: 0 10px 22px rgba(255,43,106,0.35);
+    }
+
+    #noBtn {
+      background: #e9ecef;
+      color: #333;
+      left: 50%;
+      transform: translateX(40%);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .footer {
+      margin-top: 45px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <img
+      class="puppy"
+      src="https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3MmdzeWZwZW13anVuYTc0N2Vma3oxbDBob2l6aGl6bTF1Y2l3eHlzdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/WbtUMarV9Ih0rNYQAg/giphy.gif"
+      alt="cute puppy gif"
+    />
+
+    <h1>woojin, will you be my valentine?</h1>
+
+    <div class="buttons" id="buttonArea">
+      <button id="yesBtn" onclick="goYes()">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div class="footer">
+      i guess no is very shy of you 😔
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const area = document.getElementById("buttonArea");
+
+    area.addEventListener("mousemove", (e) => {
+      const rect = noBtn.getBoundingClientRect();
+
+      const btnX = rect.left + rect.width / 2;
+      const btnY = rect.top + rect.height / 2;
+
+      const distance = Math.hypot(e.clientX - btnX, e.clientY - btnY);
+
+      if (distance < 100) {
+        const maxX = area.clientWidth - rect.width;
+        const maxY = area.clientHeight - rect.height;
+
+        const x = Math.random() * maxX;
+        const y = Math.random() * maxY;
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+      }
+    });
+
+    function goYes() {
+      window.location.href = "yes.html";
+    }
+  </script>
+</body>
+</html>

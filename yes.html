@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>YAY!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #e7f5fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* White container */
+    .card {
+      background: #ffffff;
+      width: 90%;
+      max-width: 640px;
+      padding: 60px 40px 55px;
+      border-radius: 28px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 12px;
+      color: #000;
+    }
+
+    h2 {
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    h3 {
+      font-size: 22px;
+      font-weight: 500;
+      margin: 20px 0 30px;
+      color: #555;
+    }
+
+    p {
+      font-size: 20px;
+      color: #333;
+      margin-top: 10px;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 14px;
+      opacity: 0.9;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>woojin, will you be my valentine?</h1>
+    <h2>YAY! 🎉</h2>
+
+    <h3>let's get on a call and prepare our best wine then! 🍷</h3>
+
+    <p>this is a test, but if you wanna make it happen... 🫶🏻</p>
+  </div>
+
+  <script>
+    const colors = ["#ff2b6a", "#ffd43b", "#74c0fc", "#63e6be", "#ffa8a8"];
+
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.classList.add("confetti");
+
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.backgroundColor =
+        colors[Math.floor(Math.random() * colors.length)];
+      confetti.style.animationDuration = 2 + Math.random() * 3 + "s";
+
+      document.body.appendChild(confetti);
+
+      setTimeout(() => {
+        confetti.remove();
+      }, 5000);
+    }
+
+    setInterval(createConfetti, 150);
+  </script>
+</body>
+</html>
